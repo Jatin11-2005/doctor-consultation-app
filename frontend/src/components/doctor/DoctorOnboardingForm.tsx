@@ -82,21 +82,31 @@ const DoctorOnboardingForm = () => {
   const handleSubmit = async (): Promise<void> => {
     try {
       await updateProfile({
-        specialization: formData.specialization,
-        category: formData.categories,
-        qualification: formData.qualification,
-        experience: formData.experience,
-        about: formData.about,
-        fees: formData.fees,
-        hospitalInfo: formData.hospitalInfo,
-        availabilityRange: {
-          startDate: new Date(formData.availabilityRange.startDate),
-          endDate: new Date(formData.availabilityRange.endDate),
-          excludedWeekdays: formData.availabilityRange.excludedWeekdays,
-        },
-        dailyTimeRanges: formData.dailyTimeRanges,
-        slotDurationMinutes: formData.slotDurationMinutes,
-      });
+  specialization: formData.specialization,
+
+  category: formData.categories,
+
+  qualification: formData.qualification,
+
+  experience: Number(formData.experience),
+
+  about: formData.about,
+
+  fees: Number(formData.fees),
+
+  hospitalInfo: formData.hospitalInfo,
+
+  availabilityRange: {
+    startDate: formData.availabilityRange.startDate,
+    endDate: formData.availabilityRange.endDate,
+    excludedWeekdays:
+      formData.availabilityRange.excludedWeekdays,
+  },
+
+  dailyTimeRanges: formData.dailyTimeRanges,
+
+  slotDurationMinutes: formData.slotDurationMinutes,
+});
       router.push("/doctor/dashboard");
     } catch (error) {
       console.error("Profile update failed", error);
@@ -127,13 +137,14 @@ const DoctorOnboardingForm = () => {
                   <Label htmlFor="specialization">Medical Specialization</Label>
 
                   <Select
-                    value={formData.specialization}
-                    onValueChange={(value: string) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        specialization: value,
-                      }))
-                    }
+                    onValueChange={(value: string) => {
+  console.log("Selected specialization:", value);
+
+  setFormData((prev) => ({
+    ...prev,
+    specialization: value,
+  }));
+}}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Select specialization"></SelectValue>

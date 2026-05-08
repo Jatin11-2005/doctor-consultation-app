@@ -21,14 +21,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import Link from "next/link";
 
 const DoctorListPage = () => {
-  const searchParams = useSearchParams();
-  const categoryParams = searchParams.get("category");
+const searchParams = useSearchParams();
+const categoryParams = searchParams.get("category");
+const specializationParams = searchParams.get("specialization");
 
   const { doctors, loading, fetchDoctors } = useDoctorStore();
 
   const [filters, setFilters] = useState<DoctorFilters>({
     search: "",
-    specialization: "",
+    specialization: specializationParams || "",
     category: categoryParams || "",
     city: "",
     sortBy: "experience",
@@ -292,6 +293,7 @@ const DoctorListPage = () => {
                     </h3>
                     <p className="text-gray-600 text-sm mb-1">
                       {doctor.specialization}
+                      <p className="text-red-500">{doctor.specialization}</p>
                     </p>
 
                     <p className="text-gray-500 text-xs mb-2">

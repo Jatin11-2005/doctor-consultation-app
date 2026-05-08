@@ -4,7 +4,7 @@ const helmet = require('helmet')
 const morgan = require('morgan')
 const cors = require('cors')
 const bodyParser = require('body-parser')
-require('dotenv').config();
+require('dotenv').config({ path: './backend/.env' });
 require('./config/passport')
 const passportLib = require('passport');
 
@@ -21,8 +21,8 @@ app.use(helmet());
 //morgan is an HTTP request logger middleware
 app.use(morgan('dev'))
 app.use(cors({
-    origin: (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean) || '*',
-    credentials:true
+  origin: "http://localhost:3000",
+  credentials: true,
 }));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended:true}));
@@ -46,7 +46,8 @@ app.use('/api/auth', require('./routes/auth'))
 app.use('/api/doctor', require('./routes/doctor'))
 app.use('/api/patient', require('./routes/patient'))
 app.use('/api/appointment', require('./routes/appointment'))
-app.use('/api/payment',require('./routes/payment'))
+// app.use('/api/payment', require('./routes/payment'))
+app.use("/api/ai", require("./routes/ai"));
 
 app.get('/health', (req,res) => res.ok({time: new Date().toISOString()}, 'OK'))
 
